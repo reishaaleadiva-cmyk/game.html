@@ -1,0 +1,138 @@
+<!DOCTYPE html> 
+<html>
+<head>
+  <title>Jump Game by Res</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      background: linear-gradient(to bottom, #87ceeb, #ffffff);
+    }
+
+    #game {
+      width: 500px;
+      height: 250px;
+      border: 3px solid black;
+      margin: auto;
+      position: relative;
+      overflow: hidden;
+      background: #e0f7fa;
+    }
+
+    /* 🔥 PLAYER (BULAT + KARAKTER) */
+    #player {
+      width: 40px;
+      height: 40px;
+      background: #4CAF50;
+      border-radius: 50%;
+      position: absolute;
+      bottom: 0;
+      left: 50px;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+    }
+
+    /* mata */
+    .eye {
+      width: 6px;
+      height: 6px;
+      background: white;
+      border-radius: 50%;
+      position: absolute;
+      top: 10px;
+    }
+
+    .left { left: 8px; }
+    .right { right: 8px; }
+
+    /* 🔴 RINTANGAN */
+    #obstacle {
+      width: 30px;
+      height: 40px;
+      background: black;
+      border-radius: 6px;
+      position: absolute;
+      bottom: 0;
+      right: -40px;
+      animation: move 2s linear infinite;
+    }
+
+    @keyframes move {
+      from { right: -40px; }
+      to { right: 500px; }
+    }
+
+    /* 🔥 LOMPAT */
+    .jump {
+      animation: jump 0.6s ease;
+    }
+
+    @keyframes jump {
+      0% { bottom: 0; }
+      50% { bottom: 160px; }
+      100% { bottom: 0; }
+    }
+  </style>
+</head>
+
+<body tabindex="0">
+
+<h2>🎮 Jump Game by Res</h2>
+<p>Klik layar atau tekan SPASI</p>
+<h3>Score: <span id="score">0</span></h3>
+
+<div id="game">
+  <div id="player">
+    <div class="eye left"></div>
+    <div class="eye right"></div>
+  </div>
+  <div id="obstacle"></div>
+</div>
+
+<script>
+let player = document.getElementById("player");
+let obstacle = document.getElementById("obstacle");
+let score = 0;
+let scoreDisplay = document.getElementById("score");
+
+// lompat
+document.addEventListener("keydown", function(e) {
+  if (e.key === " " || e.code === "Space") {
+    e.preventDefault();
+    jump();
+  }
+});
+
+document.addEventListener("click", function() {
+  jump();
+});
+
+function jump() {
+  if (player.classList.contains("jump")) return;
+
+  player.classList.add("jump");
+
+  setTimeout(() => {
+    player.classList.remove("jump");
+  }, 600);
+}
+
+// score
+setInterval(() => {
+  score++;
+  scoreDisplay.innerText = score;
+}, 100);
+
+// collision
+setInterval(() => {
+  let playerBottom = parseInt(window.getComputedStyle(player).getPropertyValue("bottom"));
+  let obstacleLeft = parseInt(window.getComputedStyle(obstacle).getPropertyValue("left"));
+
+  if (obstacleLeft < 90 && obstacleLeft > 40 && playerBottom < 40) {
+    alert("💀 Game Over! Score kamu: " + score);
+    location.reload();
+  }
+}, 10);
+</script>
+
+</body>
+</html>
